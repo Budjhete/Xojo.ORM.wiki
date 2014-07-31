@@ -1,4 +1,3 @@
-### Event-driven programming
 ORM is completely event-driven in the sense that it provides events definition to do and not do pretty much all actions possible. This is extremely useful for user confirmations.
 
 Events are raised before (ex. Saving) and after (ex. Saved). Returning True in the first event will not trigger the action. Once the action is triggered, you get the second event called.
