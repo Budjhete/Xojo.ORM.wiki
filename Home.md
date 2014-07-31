@@ -1,9 +1,4 @@
-# ORM
-
-ORM is a object-relation-mapper for Xojo applications. It is fast, consise, lightweight and secure!
-
-## What's so great about it?
-
+# What's so great about it?
 * It is database-independant ;
 You may fetch a model from a database and save it in another if that pleases you! Also, basic SQL is used, so it is compatible with pretty much any database supported by Xojo ;
 * It is secure: all values are processed and quoted against SQL injections ;
@@ -16,7 +11,7 @@ You may fetch a model from a database and save it in another if that pleases you
 * ORM and QueryBuilder inherit from Control and are fully qualified as such ;
 * it is extensively documented.
 
-## Quick tour of ORM internals
+# Quick tour of ORM internals
 ORM is coded surprisingly simply. It has 4 internal state: ```mData```, ```mChanged```, ```mAdd``` and ```mRemove```.
 * mData contains fetched data matching the content of the database.
 * mChanged contains the changes done by the user
@@ -29,8 +24,7 @@ Using ORM is very simple. They are designed to make programming efficient. For t
 
 User and Group models are available in the module for testing purposes and examples.
 
-
-### Defining relationships
+# Relationships
 Relationships are very important for models, otherwise they will feel lonely. This ORM supports 3 kind of relationships:
 * ```BelongsTo```
 * ```HasMany and HasOne```
