@@ -87,60 +87,11 @@ Now, you have friendly methods to deal with relationships :)
 ## Basic model utilization
 This section convers basic model utilization.
 
-### Creating new entries
-To create a new entry in your database for a given model, the ```ORM.Create``` function is given.
 
-```vb
-pUser = New ModelUser()
 
-pUser.name = "John" // Through a computed property
-pUser.Data("name") = "John" // Directly using Data
 
-Call pUser.Create(pDatabase)
-```
 
-### Fetching a single model
 
-```vb
-pUser = New ModelUser
-pUser.Where("name", "=", "John") // Using conditional expression
-Call pUser.Find(pDatabase)
-
-pUser = New ModelUser(New Dictionary("id": 5)) // from a dictionary of criterias
-
-Dim pAdministrator As ModelUser = New ModelUser(pUser) // New ModelUser(pUser.Pks)
-
-pUser = New ModelUser(pRecordSet) // from a RecordSet
-```
-
-Whenever you want to know if what you have fetched exists, just call ```ORM.Loaded```
-
-```vb
-If pUser.Loaded Then
-    // Do some work
-Else
-    // Do other work (like creating a new model!)
-End If
-```
-
-This method will check if any defined primary key (```ORM.PrimaryKeys```) has a ```Nil``` value and otherwise returns ```True```.
-
-### Fetching multiple models
-
-```vb
-pUser = New ModelUser
-pUser.Where("group", "=", 1)
-pRecordSet = pUser.FindAll(pDatabase) // returns all users from group 1
-```
-
-Then you can fetch the data by looping through the ```RecordSet```
-
-```vb
-While Not pRecordSet.EOF
-    Dim pUser As New ModelUser(pRecordSet)
-    // Do stuff with your user...
-WEnd
-```
 
 ## Changing your models
 Changing models is done through ```ORM.Data```
@@ -215,70 +166,7 @@ If your model might be unloaded, you will prefer the ```ORM.Save``` method which
 Call pUser.Save(pDatabase)
 ```
 
-## Deleting existing entries
-Removing an entry from the database is straight forward!
 
-```vb
-Call pUser.Delete(pDatabase)
-```
-
-```ORM.Delete``` throws an ```ORMException``` if it happens not to be loaded.
-
-## Advanced usages
-This section convers most of advanced usages you can do with the ORM.
-
-### Properly clearing data
-ORM offers 3 way to clear internal data and one to reset them:
-* ```ORM.Clear``` clears changes, not data
-* ```ORM.Unload``` clears the primary keys
-* ```ORM.UnloadAll``` clears data, not changes
-* ```ORM.Reset``` clears the QueryBuilder (inherited)
-* ```ORM.Reload``` which call Unload then call Find
-
-```ORM.Clear``` is used mainly for clearing
-
-```ORM.Unload``` is useful for making in-place copies of your models.
-
-Use these methods with caution. Events will be thrown to give you scopes to cancel these operations. Event-driven model is covered below.
-
-### Event-driven programming
-ORM is completely event-driven in the sense that it provides events definition to do and not do pretty much all actions possible. This is extremely useful for user confirmations.
-
-Events are raised before (ex. Saving) and after (ex. Saved). Returning True in the first event will not trigger the action. Once the action is triggered, you get the second event called.
-
-A complete example of event-drived interface with ORM is shown in the Views folder.
-
-The most important thing is to respect the event cycle. In this case, we have a simple interface with a button bFind and a text field tName. When you press on bFind, the model is loaded and tName contains mUser.name.
-
-Let's say a user wishes to see the model 1 and presses a button to do so
-
-```vb
-bFind.Action
-    mUser.Where("id", "=", 1).Find(pDatabase)
-```
-
-Calling Find on the model will trigger Finding, you may check if the user will not wipe the model if its changed
-
-```vb
-User.Finding As Boolean
-    If mUser.Changed Then
-         Dim pMessageDialog As New MessageDialog
-         pMessageDialog.Title = "Clear your changes?"
-         pMessageDialog.Description = "Do you want to clear your changes?"
-         pMessageDialog.ActionButton.Caption = "Clear"
-         pMessageDialog.AlternateAction.Caption = "Don't clear"
-         pMessageDialog.AlternateAction.Visible = True
-         // Logic is negative for events: return True not to trigger the action.
-         Return pMessageDialog.ShowModal = pMessageDialog.AlternateAction
-    End If
-```
-
-Found is called, it's time to present the model
-
-```vb
-User.Found
-    tName.Text = Me.name
-```
 
 ## Make complex request with the QueryBuilder
 This section describes some advanced usage with the QueryBuilder. As you have probably already noticed, the ORM inherit from the QueryBuilder, so all that will be explained here is reusable in the fetching process.
