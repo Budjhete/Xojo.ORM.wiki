@@ -1,4 +1,3 @@
-## Defining models
 Let's say we have the following table definition
 
 Our users
