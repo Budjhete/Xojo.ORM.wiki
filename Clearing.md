@@ -1,4 +1,3 @@
-### Properly clearing data
 ORM offers 3 way to clear internal data and one to reset them:
 * ```ORM.Clear``` clears changes, not data
 * ```ORM.Unload``` clears the primary keys
