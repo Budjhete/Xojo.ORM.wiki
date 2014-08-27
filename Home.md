@@ -1,4 +1,4 @@
-**Warning: the current implementation is not absolutely secured against SQL injection: PreparedStatement will be implemented in the `develop` branch**
+**Warning: the current implementation is not absolutely secured against SQL injection: PreparedStatement will be implemented in the `develop` branch.**
 
 # What's so great about it?
 * It is database-independant ;
