@@ -2,7 +2,6 @@
 
 What's so great about it?
 -------------------------
-00000000000000000000000000000000000000000000000000000000000000000000000000000000
 * It is database-independant: you may fetch a model from a database and save it 
 in another if that pleases you! Also, basic SQL is used, so it is compatible 
 with pretty much any database supported by Xojo with tests on their way ;
