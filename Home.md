@@ -1,18 +1,19 @@
 **Warning: the current implementation is not absolutely secured against SQL injection: PreparedStatement will be implemented in the `develop` branch.**
 
-# What's so great about it?
+What's so great about it?
+-------------------------
 * It is database-independant ;
 You may fetch a model from a database and save it in another if that pleases you! Also, basic SQL is used, so it is compatible with pretty much any database supported by Xojo ;
 * It is elegant: it implements closures for doing builder-like syntax, function parameters and name are consistent and exploit ParamArray and Pair ;
-* It is fast and memory efficient: do not fear an overheap, ORM is nearly stateless and does not load unecessary ; information.
-* it is based on native class such as RecordSet, Database ;
-* it is database independant ;
+* It is fast and memory efficient: do not fear an overheap, ORM is nearly stateless and does not load unecessary information ;
+* it is based on native class such as RecordSet and Database ;
 * it is unit-tested and shall not break! 
 * it is event-driven ;
 * ORM and QueryBuilder inherit from Control and are fully qualified as such ;
 * it is extensively documented.
 
-# Quick tour of ORM internals
+Quick tour of ORM internals
+---------------------------
 ORM is coded surprisingly simply. It has 4 internal state: ```mData```, ```mChanged```, ```mAdd``` and ```mRemove```.
 * mData contains fetched data matching the content of the database.
 * mChanged contains the changes done by the user
@@ -25,7 +26,8 @@ Using ORM is very simple. They are designed to make programming efficient. For t
 
 User and Group models are available in the module for testing purposes and examples.
 
-# Relationships
+Relationships
+-------------
 Relationships are very important for models, otherwise they will feel lonely. This ORM supports 3 kind of relationships:
 * ```BelongsTo```
 * ```HasMany and HasOne```
