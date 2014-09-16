@@ -6,4 +6,5 @@ Navigation
 * [Use relationships](Relationships)
 * [Cache results](Caching)
 * [Data cycle](Data-cycle)
+* [Use the QueryBuilder](Query-building)
 * [Debugging what's going wrong](Debugging)
