@@ -54,6 +54,8 @@ ModelUserProject As ORM
 Prepending `Model` is a recommended convention, but you can call the models the 
 way you want.
 
+Table name
+----------
 The basic definition of a model implies the definition of `ORM.TableName` and 
 `ORM.PrimaryKey` functions in your model. `ORM.TableName` will tell the ORM where 
 your model is stored in the database and `ORM.PrimaryKey` will indicate which row
@@ -63,6 +65,8 @@ ModelUser.TableName As String
     Return "Users"
 ```
 
+Primary key
+-----------
 `ORM.PrimaryKey` is defaulted to `"id"`, but if your model has a custom primary 
 key name, you must override`ORM.PrimaryKey`
 ```vb
@@ -70,6 +74,8 @@ In ModelUser.PrimaryKey
     Return "id"
 ```
 
+Columns
+-------
 Also, for convenience, you can define computed properties for your table columns 
 like so
 ```vb
