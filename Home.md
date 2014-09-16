@@ -27,12 +27,12 @@ ORM is coded surprisingly simply. It has 4 internal state: `mData`, `mChanged`,
 
 All other information are infered from these states.
 
-Using ORM is very simple. They are designed to make programming efficient. For 
-the following examples, two models will be defined: ModelUser and ModelGroup, 
-both inheriting from ORM. Reading this section in order should prepare you for 
-creating and using your own models.
+Using `ORM` is very simple. They are designed to make programming efficient. For 
+the following examples, two models will be defined: `ModelUser` and 
+`ModelGroup`, both inheriting from `ORM`. Reading this section in order should 
+prepare you for creating and using your own models.
 
-User and Group models are available in the module for testing purposes and 
+`User` and `Group` models are providen in the module for testing purposes and 
 examples.
 
 Contributing
