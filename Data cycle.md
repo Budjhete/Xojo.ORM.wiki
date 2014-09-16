@@ -1,20 +1,25 @@
-ORM is completely event-driven in the sense that it provides events definition to do and not do pretty much all actions possible. This is extremely useful for user confirmations.
+`ORM` is completely event-driven in the sense that it provides events definition 
+to do and not do pretty much all actions possible.
 
-Events are raised before (ex. Saving) and after (ex. Saved). Returning True in the first event will not trigger the action. Once the action is triggered, you get the second event called.
+Events are raised before (ie. `Saving`) and after (ie. `Saved`). Returning 
+`True` in the first event will not trigger the action. Once the action is 
+triggered, you get the second event called.
 
-A complete example of event-drived interface with ORM is shown in the Views folder.
+A complete example of event-drived interface with `ORM` is shown in the Views 
+folder.
 
-The most important thing is to respect the event cycle. In this case, we have a simple interface with a button bFind and a text field tName. When you press on bFind, the model is loaded and tName contains mUser.name.
+The most important thing is to respect the event cycle. In this case, we have a 
+simple interface with a button `bFind` and a text field `tName`. When you press 
+on `bFind`, the model is loaded and tName contains `mUser.name`.
 
 Let's say a user wishes to see the model 1 and presses a button to do so
-
 ```vb
 bFind.Action
     mUser.Where("id", "=", 1).Find(pDatabase)
 ```
 
-Calling Find on the model will trigger Finding, you may check if the user will not wipe the model if its changed
-
+Calling `Find` on the model will trigger `Finding`, you may check if the user 
+will not wipe the model if its changed
 ```vb
 User.Finding As Boolean
     If mUser.Changed Then
@@ -29,8 +34,7 @@ User.Finding As Boolean
     End If
 ```
 
-Found is called, it's time to present the model
-
+`Found` is called, it's time to present the model
 ```vb
 User.Found
     tName.Text = Me.name
