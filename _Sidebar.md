@@ -3,6 +3,7 @@ Navigation
 * [Index](Home)
 * [Define your model](Model-definition)
 * [Find](Find), [Create](Create), [Update](Update) and [Delete](Delete) models.
+* [Clearing](Clearing changes and data)
 * [Use relationships](Relationships)
 * [Cache results](Caching)
 * [Data cycle](Data-cycle)
