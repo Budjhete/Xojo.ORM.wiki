@@ -7,7 +7,7 @@ in another if that pleases you! Also, basic SQL is used, so it is compatible
 with pretty much any database supported by Xojo with tests on their way ;
 * It is elegant: it implements closures for doing builder-like syntax, function 
 parameters and name are consistent and exploit `ParamArray` and `Pair` ;
-* It is fast and memory efficient: do not fear an overheap, ORM is nearly 
+* It is fast and memory efficient: do not fear an overheap, `ORM` is nearly 
 stateless and does not load unecessary information ;
 * it is based on native class such as `RecordSet` and `Database` ;
 * it is unit-tested and shall not break! 
