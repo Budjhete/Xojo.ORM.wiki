@@ -39,6 +39,8 @@ ModelUser.projects As ModelProject
 
 You have now defined all the relationships you need to avoid complicated joins!
 
+Making things easier
+--------------------
 To deal with relationships, you can use `ORM.Add`, `ORM.Remove` and `ORM.Has`. 
 These three methods are not very practical as you have to specify everything 
 every time, but you can make it much simpler by overriding it with a custom 
