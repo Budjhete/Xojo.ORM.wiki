@@ -11,4 +11,4 @@ ORM offers 3 way to clear internal data and one to reset them:
 
 Use these methods with caution. Events will be thrown to give you scopes to 
 cancel these operations. Event-driven is covered [in the data cycle
-section](data-cycle)
+section](data-cycle).
