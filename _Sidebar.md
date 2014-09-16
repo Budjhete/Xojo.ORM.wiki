@@ -1,1 +1,1 @@
-* [Create](Create)
+[Find](Find), [Create](Create), [Update](Update) and [Delete](Delete) models.
