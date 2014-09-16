@@ -46,6 +46,17 @@ the destination model.
 
 You have now defined all the relationships you need to avoid complicated joins!
 
+Add, Remove and Has
+-------------------
+
+AddHard and RemoveHard
+----------------------
+`ORM.Add` and `ORM.Remove` do soft removing by nullifying the corresponding 
+keys. If you want to delete the related entry when breaking the relationship, 
+use `ORM.RemoveHard`. `ORM.AddHard` is actually a simple `ORM.Add`. It is a 
+good thing to define signatures for these special cases. It is covered in the 
+following section.
+
 Making things easier
 --------------------
 To deal with relationships, you can use `ORM.Add`, `ORM.Remove` and `ORM.Has`. 
