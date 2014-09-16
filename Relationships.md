@@ -22,8 +22,10 @@ HasMany And HasOne
 HasMany are implemented in a method using the HasMany helper.
 ```vb
 ModelGroup.users As ModelUser
-    Return ModelUser(Me.HasMany(New ModelUser, "group")) // The second parameter is the column in Users that relates to the group it belongs
+    Return Me.HasMany("group", New ModelUser)
 ```
+
+The first parameter is the column in the table used for the relationship.
 
 HasOne is implemented using the `ORM.HasOne` helper instead, but it is only an 
 alias for HasMany. Just make sure you call `ORM.Find` instead of `ORM.FindAll`.
@@ -34,8 +36,13 @@ HasManyThrough are a little more complex as you have to specify the pivot table
 
 ```vb
 ModelUser.projects As ModelProject
-    Return ModelProject("UsersProjects", "user", "project", New ModelProject)
+    Return Me.HasManyThrough("UsersProjects", "user", "project", New ModelProject)
 ```
+
+The first parameter is the pivot table, the second is the column in the pivot
+table relating the source table and the third parameter is the column in the 
+pivot table relating the destination table. The last argument is an instance of
+the destination model.
 
 You have now defined all the relationships you need to avoid complicated joins!
 
