@@ -1,5 +1,3 @@
-
-## Make complex request with the QueryBuilder
 This section describes some advanced usage with the QueryBuilder. As you have probably already noticed, the ORM inherit from the QueryBuilder, so all that will be explained here is reusable in the fetching process.
 
 The main advantages of using a QueryBuilder for any requests are
@@ -42,7 +40,8 @@ If you need any complex custom expression, use DB.Expression. This piece of requ
 DB.Expression("TOTAL ( `Users`.`id` )")
 ```
 
-### Executing your request
+Executing your request
+----------------------
 Once you're done, call QueryBuilder.Execute on a database.
 
 ```vb
@@ -64,12 +63,3 @@ If you do not capture the ```RecordSet```, it won't be generated.
 ```vb
 DB.Create("Users").Values("name": "John").Execute(pDatabase)
 ```
-
-### Debugging your request
-To debug your request, you can log the compiled value instead of executing it.
-
-```vb
-System.DebugLog DB.Find.From("Users").Compile
-```
-
-This is useful to identify your mistakes, or a bug in ORM.
