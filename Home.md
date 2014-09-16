@@ -84,12 +84,6 @@ Now, you have friendly methods to deal with relationships :)
 ## Basic model utilization
 This section convers basic model utilization.
 
-
-
-
-
-
-
 ## Changing your models
 Changing models is done through ```ORM.Data```
 
@@ -163,8 +157,6 @@ If your model might be unloaded, you will prefer the ```ORM.Save``` method which
 Call pUser.Save(pDatabase)
 ```
 
-
-
 ## Make complex request with the QueryBuilder
 This section describes some advanced usage with the QueryBuilder. As you have probably already noticed, the ORM inherit from the QueryBuilder, so all that will be explained here is reusable in the fetching process.
 
@@ -231,12 +223,6 @@ If you do not capture the ```RecordSet```, it won't be generated.
 DB.Create("Users").Values("name": "John").Execute(pDatabase)
 ```
 
-### Debugging your request
-To debug your request, you can log the compiled value instead of executing it.
-
-```vb
-System.DebugLog DB.Find.From("Users").Compile
-```
 
 This is useful to identify your mistakes, or a bug in ORM.
 
