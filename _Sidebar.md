@@ -5,4 +5,5 @@ Navigation
 * [Find](Find), [Create](Create), [Update](Update) and [Delete](Delete) models.
 * [Use relationships](Relationships)
 * [Cache results](Caching)
+* [Data cycle](Data-cycle)
 * [Debugging what's going wrong](Debugging)
