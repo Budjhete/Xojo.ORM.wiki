@@ -8,4 +8,5 @@ Navigation
 * [Cache results](Caching)
 * [Data cycle](Data-cycle)
 * [Use the QueryBuilder](Query-building)
+* [Export to JSON and Xml](Exporing-models)
 * [Debugging what's going wrong](Debugging)
