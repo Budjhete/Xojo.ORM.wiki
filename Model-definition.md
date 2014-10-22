@@ -1,6 +1,6 @@
 Let's say we have the following table definition
 
-Users
+**Users**
 ```sql
 CREATE TABLE `Users` (
     `id` INTEGER PRIMARY KEY,
@@ -11,7 +11,7 @@ CREATE TABLE `Users` (
 );
 ```
 
-Groups of users
+**Groups of users**
 ```sql
 CREATE TABLE `Groups` (
     `id` INTEGER PRIMARY KEY,
@@ -21,7 +21,7 @@ CREATE TABLE `Groups` (
 );
 ```
 
-Projects for users
+**Projects for users**
 ```sql
 CREATE TABLE `Projects` (
     `id` INTEGER PRIMARY KEY,
@@ -29,7 +29,7 @@ CREATE TABLE `Projects` (
 );
 ```
 
-Projects membership
+**Projects membership**
 ```sql
 CREATE TABLE `UsersProjects` (
     `project` INTEGER REFERENCES Projects(id),
