@@ -1,5 +1,5 @@
-# Fetching a single model
-
+Fetching a single model
+-----------------------
 ```vb
 pUser = New ModelUser
 pUser.Where("name", "=", "John") // Using conditional expression
@@ -12,7 +12,8 @@ Dim pAdministrator As ModelUser = New ModelUser(pUser) // New ModelUser(pUser.Pk
 pUser = New ModelUser(pRecordSet) // from a RecordSet
 ```
 
-Whenever you want to know if what you have fetched exists, just call ```ORM.Loaded```
+Whenever you want to know if what you have fetched exists, just call 
+`ORM.Loaded`.
 
 ```vb
 If pUser.Loaded Then
@@ -22,17 +23,18 @@ Else
 End If
 ```
 
-This method will check if any defined primary key (```ORM.PrimaryKeys```) has a ```Nil``` value and otherwise returns ```True```.
+This method will check if any defined primary key `ORM.PrimaryKeys` has a `Nil` 
+value and otherwise returns `True`.
 
-# Fetching multiple models
-
+Fetching multiple models
+------------------------
 ```vb
 pUser = New ModelUser
 pUser.Where("group", "=", 1)
 pRecordSet = pUser.FindAll(pDatabase) // returns all users from group 1
 ```
 
-Then you can fetch the data by looping through the ```RecordSet```
+Then you can fetch the data by looping through the `RecordSet`
 
 ```vb
 While Not pRecordSet.EOF
