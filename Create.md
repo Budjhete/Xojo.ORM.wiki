@@ -1,4 +1,4 @@
-To create a new entry in your database for a given model, the `ORM.Create` 
+To create a new entry in your database for a given model, the `ORM.Create`
 function is given.
 
 ```vb

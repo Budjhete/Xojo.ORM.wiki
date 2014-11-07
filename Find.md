@@ -12,7 +12,7 @@ Dim pAdministrator As ModelUser = New ModelUser(pUser) // New ModelUser(pUser.Pk
 pUser = New ModelUser(pRecordSet) // from a RecordSet
 ```
 
-Whenever you want to know if what you have fetched exists, just call 
+Whenever you want to know if what you have fetched exists, just call
 `ORM.Loaded`.
 
 ```vb
@@ -23,7 +23,7 @@ Else
 End If
 ```
 
-This method will check if any defined primary key `ORM.PrimaryKeys` has a `Nil` 
+This method will check if any defined primary key `ORM.PrimaryKeys` has a `Nil`
 value and otherwise returns `True`.
 
 Fetching multiple models

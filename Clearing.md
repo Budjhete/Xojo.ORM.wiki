@@ -9,6 +9,6 @@ ORM offers 3 way to clear internal data and one to reset them:
 
 `ORM.Unload` is useful for making in-place copies of your models.
 
-Use these methods with caution. Events will be thrown to give you scopes to 
-cancel these operations. Event-driven is covered 
+Use these methods with caution. Events will be thrown to give you scopes to
+cancel these operations. Event-driven is covered
 [in the data cycle section](data-cycle).
