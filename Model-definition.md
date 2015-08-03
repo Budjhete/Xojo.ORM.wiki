@@ -90,6 +90,21 @@ It is very useful to define computed properties with built-in types like
 `String`, `Date` or `Integer`. Be cautious with `Nil` values, as native types 
 cannot take that value nor return it.
 
+**Object**
+
+If you use an object like a `Date`, ensure that your property is immuable from
+outside by setting and returning a copy of it.
+
+The ORM will compare the provided value with its internal value, so if it's sharing
+the same reference, it will never change.
+
+```vb
+Get As Date
+    Return New Date(Me.Data("date"))
+Set
+    Me.Data("date") = new Date(value)
+```
+
 Handling multiple primary keys
 ------------------------------
 It often happens that models have multiple column as a primary key or simply 
